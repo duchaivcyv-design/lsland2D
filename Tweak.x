@@ -150,7 +150,16 @@ static NSString * const kUnlockTriggerNotification = @"com.custom.islandface2d.t
         [self.enrollButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         self.enrollButton.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.5];
         self.enrollButton.layer.cornerRadius = 13.0;
-        self.enrollButton.contentEdgeInsets = UIEdgeInsetsMake(5.0, 11.0, 5.0, 11.0);
+        if (@available(iOS 15.0, *)) {
+            UIButtonConfiguration *config = [UIButtonConfiguration plainButtonConfiguration];
+            config.contentInsets = NSDirectionalEdgeInsetsMake(5.0, 11.0, 5.0, 11.0);
+            self.enrollButton.configuration = config;
+        } else {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+            self.enrollButton.contentEdgeInsets = UIEdgeInsetsMake(5.0, 11.0, 5.0, 11.0);
+#pragma clang diagnostic pop
+        }
         [self.enrollButton addTarget:self action:@selector(onEnrollTapped) forControlEvents:UIControlEventTouchUpInside];
     }
 
